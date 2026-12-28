@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explainable AI Loan Risk Dashboard | College Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- =====================================================================
+       APP WRAPPER: sidebar on the left, main content on the right
+       ===================================================================== -->
+  <div class="app">
+
+    <!-- Mobile overlay: darkens the page when the sidebar is open on a phone -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ===================== SIDEBAR NAVIGATION ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">LR</div>
+        <div class="brand-text">
+          <strong>LoanRisk AI</strong>
+          <small>Explainable Decision Support</small>
+        </div>
+      </div>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-page="overview">
+          <span class="nav-icon" aria-hidden="true">&#9638;</span><span>Overview</span>
+        </button>
+        <button type="button" class="nav-link" data-page="student">
+          <span class="nav-icon" aria-hidden="true">&#9817;</span><span>Student Loan</span>
+        </button>
+        <button type="button" class="nav-link" data-page="business">
+          <span class="nav-icon" aria-hidden="true">&#9770;</span><span>Business Loan</span>
+        </button>
+        <button type="button" class="nav-link" data-page="salaried">
+          <span class="nav-icon" aria-hidden="true">&#9635;</span><span>Salaried Employee</span>
+        </button>
+        <button type="button" class="nav-link" data-page="models">
+          <span class="nav-icon" aria-hidden="true">&#9671;</span><span>Model Comparison</span>
+        </button>
+        <button type="button" class="nav-link" data-page="about">
+          <span class="nav-icon" aria-hidden="true">&#9432;</span><span>About Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Demo Mode</strong>
+          <small>Frontend only &bull; no ML model or database connected yet</small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== MAIN CONTENT AREA ===================== -->
+    <div class="main-wrap">
+
+      <!-- Top navigation bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">&#9776;</button>
+          <div>
+            <p class="eyebrow">EXPLAINABLE AI &bull; BANKING ANALYTICS</p>
+            <h1 id="page-title">Loan Risk Overview</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="demo-badge">DEMO VALUES ONLY</span>
+          <div class="user-chip"><span class="avatar">A</span><span>Admin</span></div>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- =============================================================
+             PAGE 1: OVERVIEW + EXPLAINABLE AI (DEMO SHAP) SECTION
+             ============================================================= -->
+        <section class="page active" id="overview">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="hero-eyebrow">PREDICTIVE DECISION SUPPORT</p>
+              <h2>Understand loan risk.<br><em>Make informed decisions.</em></h2>
+              <p>Explore applicant information, view an illustrative default-risk score, and learn which factors can raise or lower risk. Built for academic demonstration.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-light" data-go="student">Start a demo assessment &rarr;</button>
+                <button type="button" class="btn btn-outline-light" data-go="about">About this project</button>
+              </div>
+            </div>
+            <div class="hero-panel" aria-hidden="true">
+              <div class="hero-badge">ILLUSTRATIVE WORKFLOW</div>
+              <div class="hero-step"><span>01</span><div><strong>Applicant details</strong><small>Student / Business / Salaried</small></div></div>
+              <div class="hero-step"><span>02</span><div><strong>Demo risk rules</strong><small>Transparent JavaScript scoring</small></div></div>
+              <div class="hero-step"><span>03</span><div><strong>Plain explanation</strong><small>Factors + demo SHAP view</small></div></div>
+            </div>
+          </div>
+
+          <!-- Summary stat cards -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-icon stat-blue" aria-hidden="true">&#9776;</span>
+              <div><small>Applicant segments</small><strong>3</strong><p>Student, Business, Salaried</p></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon stat-green" aria-hidden="true">&#10003;</span>
+              <div><small>Cleaned dataset rows</small><strong>9,000</strong><p>25 columns after data cleaning</p></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon stat-gold" aria-hidden="true">&#9671;</span>
+              <div><small>Algorithms compared</small><strong>6</strong><p>Sample metrics shown</p></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon stat-red" aria-hidden="true">&#9888;</span>
+              <div><small>Current status</small><strong>Demo</strong><p>Not a trained ML prediction</p></div>
+            </div>
+          </div>
+
+          <!-- Dashboard category cards -->
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR WORKSPACE</p><h2>Loan application dashboards</h2></div>
+            <span class="muted">Choose an applicant type</span>
+          </div>
+          <div class="category-grid">
+            <article class="category-card accent-student">
+              <div class="category-icon" aria-hidden="true">&#9817;</div>
+              <h3>Student Loan</h3>
+              <p>Course, institution, family income, course fee, credit score and guarantor details.</p>
+              <button type="button" class="btn btn-primary btn-sm" data-go="student">Open dashboard &rarr;</button>
+            </article>
+            <article class="category-card accent-business">
+              <div class="category-icon" aria-hidden="true">&#9770;</div>
+              <h3>Business Loan</h3>
+              <p>Business age, annual revenue, monthly profit, existing loan and collateral details.</p>
+              <button type="button" class="btn btn-primary btn-sm" data-go="business">Open dashboard &rarr;</button>
+            </article>
+            <article class="category-card accent-salaried">
+              <div class="category-icon" aria-hidden="true">&#9635;</div>
+              <h3>Salaried Employee</h3>
+              <p>Monthly salary, employment type, years of service, expenses and existing debt.</p>
+              <button type="button" class="btn btn-primary btn-sm" data-go="salaried">Open dashboard &rarr;</button>
+            </article>
+          </div>
+
+          <!-- ================= EXPLAINABLE AI (DEMO SHAP) SECTION ================= -->
+          <div class="section-heading">
+            <div><p class="eyebrow">EXPLAINABLE AI</p><h2>SHAP explainability &mdash; demo illustration</h2></div>
+            <span class="demo-pill">SAMPLE VALUES</span>
+          </div>
+
+          <div class="notice notice-info">
+            <span class="notice-icon" aria-hidden="true">&#9432;</span>
+            <div><strong>SHAP is not connected yet.</strong> The factors and importance scores below are illustrative demo values showing how real SHAP explanations will be displayed after a model is trained and evaluated.</div>
+          </div>
+
+          <div class="explain-grid">
+            <div class="card">
+              <div class="card-head"><h3>Factors that can increase default risk</h3><span class="tag tag-risk-up">+ RISK</span></div>
+              <ul class="factor-list">
+                <li><div><strong>Low credit score</strong><p>A lower score suggests a history of credit difficulties.</p></div><span class="impact impact-up">+18 pts (demo)</span></li>
+                <li><div><strong>Poor repayment history</strong><p>Previous missed payments make future default more likely.</p></div><span class="impact impact-up">+22 pts (demo)</span></li>
+                <li><div><strong>Loan much larger than income</strong><p>Big repayments relative to income strain the budget.</p></div><span class="impact impact-up">+14 pts (demo)</span></li>
+                <li><div><strong>High existing debt</strong><p>Already-committed income leaves less room for new EMIs.</p></div><span class="impact impact-up">+10 pts (demo)</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Factors that can decrease default risk</h3><span class="tag tag-risk-down">&minus; RISK</span></div>
+              <ul class="factor-list">
+                <li><div><strong>Strong credit score</strong><p>A high score shows a reliable track record of repayments.</p></div><span class="impact impact-down">&minus;15 pts (demo)</span></li>
+                <li><div><strong>Good repayment history</strong><p>No missed payments in the past 12 months.</p></div><span class="impact impact-down">&minus;12 pts (demo)</span></li>
+                <li><div><strong>Collateral or guarantor</strong><p>Gives the lender an extra safety net if payments stop.</p></div><span class="impact impact-down">&minus;7 pts (demo)</span></li>
+                <li><div><strong>Stable income or business</strong><p>Steady earnings make monthly repayments easier.</p></div><span class="impact impact-down">&minus;6 pts (demo)</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card importance-card">
+            <div class="card-head"><h3>Sample feature importance</h3><span class="demo-pill">DEMO VALUES</span></div>
+            <p class="card-subtitle">Illustrative average influence of each feature on the demo risk score. Not calculated from a trained model.</p>
+            <div class="importance-bars">
+              <div class="bar-row"><span>Credit score</span><div class="bar-track"><div class="bar-fill bar-blue" style="width: 28%"></div></div><strong>28%</strong></div>
+              <div class="bar-row"><span>Repayment history</span><div class="bar-track"><div class="bar-fill bar-blue" style="width: 22%"></div></div><strong>22%</strong></div>
+              <div class="bar-row"><span>Loan vs income</span><div class="bar-track"><div class="bar-fill bar-blue" style="width: 18%"></div></div><strong>18%</strong></div>
+              <div class="bar-row"><span>Existing debt / expenses</span><div class="bar-track"><div class="bar-fill bar-blue" style="width: 12%"></div></div><strong>12%</strong></div>
+              <div class="bar-row"><span>Collateral / guarantor</span><div class="bar-track"><div class="bar-fill bar-blue" style="width: 10%"></div></div><strong>10%</strong></div>
+              <div class="bar-row"><span>Stability (age / tenure)</span><div class="bar-track"><div class="bar-fill bar-blue" style="width: 10%"></div></div><strong>10%</strong></div>
+            </div>
+            <p class="footnote"><strong>Plain-language meaning:</strong> SHAP tells us how much each input pushed a single decision up or down. For example, a low credit score can push risk up, while a guarantor can pull it down.</p>
+          </div>
+        </section>
+
+        <!-- =============================================================
+             PAGE 2: STUDENT LOAN DASHBOARD
+             ============================================================= -->
+        <section class="page" id="student">
+          <div class="page-intro">
+            <p class="eyebrow">APPLICANT CATEGORY 01</p>
+            <h2>Student Loan Dashboard</h2>
+            <p>Enter student, course and family financial details to calculate an illustrative default-risk score.</p>
+          </div>
+
+          <div class="notice notice-warn">
+            <span class="notice-icon" aria-hidden="true">&#9888;</span>
+            <div><strong>Demo logic only:</strong> The result is produced by simple JavaScript rules for demonstration. It is not a prediction from a trained machine learning model and must not be used for real lending decisions.</div>
+          </div>
+
+          <form class="loan-form" id="student-form" data-category="Student" novalidate>
+            <div class="form-error-summary" id="student-errors" hidden></div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">01</span><h3>Student information</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="st-name">Student name <span class="req">*</span></label>
+                  <input type="text" id="st-name" name="name" data-type="text" required placeholder="e.g. Ananya Sharma" value="Ananya Sharma">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="st-age">Age (years) <span class="req">*</span></label>
+                  <input type="number" id="st-age" name="age" data-type="number" data-min="18" data-max="70" data-integer="true" required value="21">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="st-course">Course <span class="req">*</span></label>
+                  <select id="st-course" name="course" data-type="text" required>
+                    <option value="B.Tech">B.Tech</option>
+                    <option value="MBBS">MBBS</option>
+                    <option value="MBA">MBA</option>
+                    <option value="B.Sc">B.Sc</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="st-institution">Institution type <span class="req">*</span></label>
+                  <select id="st-institution" name="institution" data-type="text" required>
+                    <option value="Government">Government</option>
+                    <option value="Aided">Aided</option>
+                    <option value="Private">Private</option>
+                    <option value="Deemed">Deemed</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">02</span><h3>Financial details (INR)</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="st-family-income">Family annual income (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="st-family-income" name="familyIncome" data-type="number" data-min="1" required value="600000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="st-course-fee">Annual course fee (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="st-course-fee" name="courseFee" data-type="number" data-min="1" required value="180000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="st-loan">Loan amount (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="st-loan" name="loan" data-type="number" data-min="1" required value="800000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="st-credit">Credit score (300&ndash;900) <span class="req">*</span></label>
+                  <input type="number" id="st-credit" name="credit" data-type="number" data-min="300" data-max="900" data-integer="true" required value="720">
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">03</span><h3>Repayment support</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="st-guarantor">Guarantor availability <span class="req">*</span></label>
+                  <select id="st-guarantor" name="guarantor" data-type="text" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="st-history">Previous repayment history <span class="req">*</span></label>
+                  <select id="st-history" name="history" data-type="text" required>
+                    <option value="Good">Good (no missed payments)</option>
+                    <option value="Average">Average (1&ndash;2 missed payments)</option>
+                    <option value="Poor">Poor (3 or more missed payments)</option>
+                    <option value="New">New (no previous loan)</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Calculate demo risk &rarr;</button>
+              <button type="reset" class="btn btn-secondary">Reset fields</button>
+            </div>
+          </form>
+
+          <div class="result-panel" id="student-result" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- =============================================================
+             PAGE 3: BUSINESS LOAN DASHBOARD
+             ============================================================= -->
+        <section class="page" id="business">
+          <div class="page-intro">
+            <p class="eyebrow">APPLICANT CATEGORY 02</p>
+            <h2>Business Loan Dashboard</h2>
+            <p>Enter business performance and funding details to calculate an illustrative default-risk score.</p>
+          </div>
+
+          <div class="notice notice-warn">
+            <span class="notice-icon" aria-hidden="true">&#9888;</span>
+            <div><strong>Demo logic only:</strong> The result is produced by simple JavaScript rules for demonstration. It is not a prediction from a trained machine learning model and must not be used for real lending decisions.</div>
+          </div>
+
+          <form class="loan-form" id="business-form" data-category="Business" novalidate>
+            <div class="form-error-summary" id="business-errors" hidden></div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">01</span><h3>Business information</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bu-name">Business name <span class="req">*</span></label>
+                  <input type="text" id="bu-name" name="name" data-type="text" required placeholder="e.g. Sunrise Retail" value="Sunrise Retail">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="bu-age">Business age (years) <span class="req">*</span></label>
+                  <input type="number" id="bu-age" name="businessAge" data-type="number" data-min="0" data-max="80" data-integer="true" required value="7">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="bu-revenue">Annual business revenue (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="bu-revenue" name="revenue" data-type="number" data-min="1" required value="4500000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="bu-profit">Monthly profit (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="bu-profit" name="monthlyProfit" data-type="number" data-min="0" required value="120000">
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">02</span><h3>Loan &amp; credit details (INR)</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bu-loan">Loan amount (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="bu-loan" name="loan" data-type="number" data-min="1" required value="1500000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="bu-credit">Credit score (300&ndash;900) <span class="req">*</span></label>
+                  <input type="number" id="bu-credit" name="credit" data-type="number" data-min="300" data-max="900" data-integer="true" required value="740">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="bu-existing">Existing loan amount (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="bu-existing" name="existingLoan" data-type="number" data-min="0" required value="400000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="bu-collateral">Collateral availability <span class="req">*</span></label>
+                  <select id="bu-collateral" name="collateral" data-type="text" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">03</span><h3>Repayment behaviour</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bu-history">Previous repayment history <span class="req">*</span></label>
+                  <select id="bu-history" name="history" data-type="text" required>
+                    <option value="Good">Good (no missed payments)</option>
+                    <option value="Average">Average (1&ndash;2 missed payments)</option>
+                    <option value="Poor">Poor (3 or more missed payments)</option>
+                    <option value="New">New (no previous loan)</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Calculate demo risk &rarr;</button>
+              <button type="reset" class="btn btn-secondary">Reset fields</button>
+            </div>
+          </form>
+
+          <div class="result-panel" id="business-result" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- =============================================================
+             PAGE 4: SALARIED EMPLOYEE LOAN DASHBOARD
+             ============================================================= -->
+        <section class="page" id="salaried">
+          <div class="page-intro">
+            <p class="eyebrow">APPLICANT CATEGORY 03</p>
+            <h2>Salaried Employee Loan Dashboard</h2>
+            <p>Enter employment, income and expense details to calculate an illustrative default-risk score.</p>
+          </div>
+
+          <div class="notice notice-warn">
+            <span class="notice-icon" aria-hidden="true">&#9888;</span>
+            <div><strong>Demo logic only:</strong> The result is produced by simple JavaScript rules for demonstration. It is not a prediction from a trained machine learning model and must not be used for real lending decisions.</div>
+          </div>
+
+          <form class="loan-form" id="salaried-form" data-category="Salaried" novalidate>
+            <div class="form-error-summary" id="salaried-errors" hidden></div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">01</span><h3>Applicant &amp; employment information</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sa-name">Applicant name <span class="req">*</span></label>
+                  <input type="text" id="sa-name" name="name" data-type="text" required placeholder="e.g. Rahul Verma" value="Rahul Verma">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="sa-age">Age (years) <span class="req">*</span></label>
+                  <input type="number" id="sa-age" name="age" data-type="number" data-min="18" data-max="70" data-integer="true" required value="29">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="sa-employment">Employment type <span class="req">*</span></label>
+                  <select id="sa-employment" name="employment" data-type="text" required>
+                    <option value="Private">Private</option>
+                    <option value="Government">Government</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Self-employed">Self-employed</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="sa-years">Years of employment <span class="req">*</span></label>
+                  <input type="number" id="sa-years" name="yearsEmployed" data-type="number" data-min="0" data-max="60" required value="5">
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">02</span><h3>Income, expenses &amp; loan (INR)</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sa-salary">Monthly salary (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="sa-salary" name="monthlySalary" data-type="number" data-min="1" required value="65000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="sa-expenses">Monthly expenses (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="sa-expenses" name="monthlyExpenses" data-type="number" data-min="0" required value="32000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="sa-loan">Loan amount (&#8377;) <span class="req">*</span></label>
+                  <input type="number" id="sa-loan" name="loan" data-type="number" data-min="1" required value="600000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="sa-debt">Existing debt (&#8377; per month) <span class="req">*</span></label>
+                  <input type="number" id="sa-debt" name="existingDebt" data-type="number" data-min="0" required value="8000">
+                  <small class="field-error"></small>
+                </div>
+                <div class="field">
+                  <label for="sa-credit">Credit score (300&ndash;900) <span class="req">*</span></label>
+                  <input type="number" id="sa-credit" name="credit" data-type="number" data-min="300" data-max="900" data-integer="true" required value="760">
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div class="form-card-head"><span class="step-number">03</span><h3>Repayment behaviour</h3></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sa-history">Previous repayment history <span class="req">*</span></label>
+                  <select id="sa-history" name="history" data-type="text" required>
+                    <option value="Good">Good (no missed payments)</option>
+                    <option value="Average">Average (1&ndash;2 missed payments)</option>
+                    <option value="Poor">Poor (3 or more missed payments)</option>
+                    <option value="New">New (no previous loan)</option>
+                  </select>
+                  <small class="field-error"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Calculate demo risk &rarr;</button>
+              <button type="reset" class="btn btn-secondary">Reset fields</button>
+            </div>
+          </form>
+
+          <div class="result-panel" id="salaried-result" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- =============================================================
+             PAGE 5: MODEL COMPARISON (SAMPLE / DEMO METRICS)
+             ============================================================= -->
+        <section class="page" id="models">
+          <div class="page-intro">
+            <p class="eyebrow">MODEL EVALUATION</p>
+            <h2>Model Comparison</h2>
+            <p>Compare six candidate machine learning algorithms using the same test set and metrics.</p>
+          </div>
+
+          <div class="notice notice-info">
+            <span class="notice-icon" aria-hidden="true">&#9432;</span>
+            <div><strong>Sample / demo values only.</strong> All numbers in the chart and table below are illustrative placeholders. No model has been trained or evaluated yet. Replace the <code>SAMPLE_MODELS</code> array in <code>script.js</code> with your real Python evaluation results.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Comparison chart</h3>
+              <div class="metric-picker">
+                <label for="metric-select">Metric:</label>
+                <select id="metric-select">
+                  <option value="accuracy">Accuracy</option>
+                  <option value="precision">Precision</option>
+                  <option value="recall">Recall</option>
+                  <option value="f1">F1-score</option>
+                  <option value="rocAuc" selected>ROC-AUC</option>
+                </select>
+                <span class="demo-pill">SAMPLE / DEMO</span>
+              </div>
+            </div>
+            <p class="card-subtitle" id="chart-caption">Illustrative ROC-AUC comparison (higher is better). Demo values &mdash; not measured model performance.</p>
+            <div class="chart-bars" id="model-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Metric table</h3><span class="demo-pill">SAMPLE / DEMO VALUES</span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1-score</th>
+                    <th>ROC-AUC</th>
+                  </tr>
+                </thead>
+                <tbody id="model-table-body"></tbody>
+              </table>
+            </div>
+            <p class="footnote">Tip: Do not choose a model on accuracy alone. For imbalanced loan-default data, also review Precision, Recall, F1-score, ROC-AUC, PR-AUC and the confusion matrix. All values above are demo placeholders.</p>
+          </div>
+        </section>
+
+        <!-- =============================================================
+             PAGE 6: ABOUT PROJECT
+             ============================================================= -->
+        <section class="page" id="about">
+          <div class="page-intro">
+            <p class="eyebrow">PROJECT INFORMATION</p>
+            <h2>About the Project</h2>
+            <p>Academic demonstration of an explainable loan risk decision-support interface.</p>
+          </div>
+
+          <div class="card about-card">
+            <h3>Design and Evaluation of a Machine Learning-Based Explainable Loan Risk Dashboard for Predictive Decision Support</h3>
+            <p>This frontend is the presentation layer of a college project on loan default risk assessment. It currently uses transparent, clearly labelled demo JavaScript rules and illustrative sample metrics while the machine learning pipeline is being built.</p>
+            <div class="pipeline">
+              <div class="pipeline-step"><strong>01 &bull; Data cleaning</strong><small>Null / empty-column / duplicate analysis completed (9,000 rows, 25 columns)</small></div>
+              <div class="pipeline-step"><strong>02 &bull; Model training</strong><small>Python models to be trained and evaluated next</small></div>
+              <div class="pipeline-step"><strong>03 &bull; SHAP explanations</strong><small>Real feature attribution to replace demo values</small></div>
+              <div class="pipeline-step"><strong>04 &bull; Dashboard connection</strong><small>Connect this HTML/CSS/JS frontend to the Python API</small></div>
+            </div>
+            <div class="about-columns">
+              <div>
+                <h4>Technologies used here</h4>
+                <ul class="simple-list"><li>HTML5 for structure</li><li>CSS3 for responsive banking-style design</li><li>Plain JavaScript for navigation, validation and demo scoring</li></ul>
+              </div>
+              <div>
+                <h4>Important disclaimers</h4>
+                <ul class="simple-list"><li>Demo risk percentages are rule-based, not ML predictions</li><li>Model metrics are sample values, not real evaluation results</li><li>SHAP section is an illustration, not connected to a trained model</li><li>Academic project only &mdash; not a lending decision</li></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <span>Explainable AI-Based Loan Risk Dashboard</span>
+        <span>Academic demonstration &bull; Demo rules and sample metrics &bull; Not a lending decision</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
